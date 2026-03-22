@@ -98,9 +98,15 @@ sudo chown -R nodesniff:nodesniff /var/log/nodesniff
 
 sudo chmod 750 /var/log/nodesniff
 
+# Create agent log file
 sudo touch /var/log/nodesniff/nsagent.log
-sudo chown nodesniff:nodesniff /var/log/nodesniff/nsagent.log
-sudo chmod 640 /var/log/nodesniff/nsagent.log
+
+# Create module log files (required for non-root execution)
+sudo touch /var/log/nodesniff/top_processes.log
+sudo touch /var/log/nodesniff/disk_info.log
+
+sudo chown nodesniff:nodesniff /var/log/nodesniff/*.log
+sudo chmod 640 /var/log/nodesniff/*.log
 ```
 
 ---
@@ -143,5 +149,5 @@ journalctl -u nodesniff-agent -n 50 --no-pager
 
 * Agent runs as a dedicated `nodesniff` system user
 * Configuration: `/etc/nodesniff/`
-* Logs: `/var/log/nodesniff/nsagent.log`
+* Logs: `/var/log/nodesniff/`
 * Runtime files: `/usr/lib/nodesniff/`
